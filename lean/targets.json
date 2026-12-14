@@ -12,22 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "ea5f6f785605a631565667bee65f3a593e76ab83b137537aa891394003652480",
-      "source": {
-        "revision": "c500a847e0664694c30b3660a6ff7f2e0bde3c6e",
-        "path": "README.md",
-        "sha256": "5688bde33cc4014fbb25724376a5227f00de62856d1a7ad8855b420ad56ee77f",
-        "authors": [
-          "Feng Qi",
-          "Wen-Hui Li",
-          "Shu-Bin Yu",
-          "Xin-Yu Du",
-          "Bai-Ni Guo"
-        ],
-        "locator": "Page 8, Section Six, subsection Two, Second open problem, immediately after the Bernstein representation.",
-        "prior_credit": "Qi, Li, Yu, Du and Guo posed the problem and supplied the kernel inequality and the scaled integral for the second logarithmic derivative. The explicit representation here is obtained by integrating that kernel and using cancellation between the row sums, column sums and entries. The paper cites the handbook edited by Abramowitz and Stegun for the trigamma integral and Schilling, Song and Vondraček for the Bernstein representation theorem."
-      },
       "reading": {
         "en": {
           "statement": "Find the nonnegative constants $a,b$ and a closed expression for the positive measure $\\sigma$ on $(0,\\infty)$ in the Lévy–Khintchine representation\n\n$$\n(\\log f_2)'(t)=a+bt+\\int_{(0,\\infty)}(1-e^{-ts})\\,d\\sigma(s)\n\\qquad(t>0).\n$$\n\nThe measure must satisfy $\\int_{(0,\\infty)}\\min\\{1,s\\}\\,d\\sigma(s)<\\infty$. Prove that the following explicit constants and density give the representation for every matrix in the stated range, including the one-by-one case.\n\n$$\na=b=0,\\qquad\nd\\sigma(s)=\n\\left[\n\\sum_{i=1}^m\\frac{1}{e^{s/\\alpha_i}-1}\n+\\sum_{j=1}^n\\frac{1}{e^{s/\\beta_j}-1}\n-2\\sum_{i=1}^m\\sum_{j=1}^n\\frac{1}{e^{s/\\lambda_{ij}}-1}\n\\right]\\,ds\n\\qquad(s>0).\n$$",
@@ -39,7 +23,47 @@
           "title": "伽马函数乘积比的对数导数的显式 Lévy–Khintchine 表示",
           "value": "显式密度由矩阵条目及行和、列和直接确定伯恩斯坦表示中的测度。常数项和漂移系数均为零，给出了原问所求的两个系数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Either dimension may equal one. A single entry gives a constant ratio equal to one, zero density and zero derivative. The evaluation points are strictly positive.",
+        "correspondence": {
+          "conclusion": "Both coefficients vanish and the stated density is nonnegative. Its weighted integral is finite and the ordinary integral gives the derivative at each positive argument.",
+          "correspondence": "The coefficients and density are given explicitly. The derivative predicate asserts existence and the stated value at the same positive point.",
+          "definitions": "The target uses the original row and column margins, gamma ratio at denominator power two, and the stated density against Lebesgue measure on the positive ray.",
+          "hypotheses": "The dimensions are arbitrary positive natural numbers and all entries are positive reals. The derivative is evaluated at every strictly positive real argument.",
+          "reviewer": "site-review-1ymi00Sw2a_4lF8Ki8wwU2pnb_ABTFOpkN-ZfmUH4Mk",
+          "scope": "The exponent is the Bernstein case in the second part of Theorem Four dot One. The handoff documents why other exponents cannot give the positive representation. The matrix assumptions cover all positive dimensions and entries.",
+          "source_statement": "The second open question on page eight asks for both coefficients and a closed measure formula in the Bernstein representation of the first logarithmic derivative."
+        },
+        "dependencies": "The paper supplies the weak kernel inequality and the scaled trigamma identity and cites the general Bernstein theorem. The frozen file imports Mathlib and defines its objects explicitly.",
+        "domains": "The two indices range over finite types. The matrix entries, margins and both continuous coordinates are real. The measure is carried by the open positive ray.",
+        "evidence": {
+          "audit_sha256": "3e0b54b8eed0110e632ba380e7835370230385673c68807ed265b7be2972a243",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a928cb8840c08849911f3daf239849d99c0b706c4662683d2aec41b3267e28d9"
+        },
+        "nonvacuity": "An all ones matrix is admissible at each allowed size. The explicit density must satisfy sign and integrability conditions and represent the actual derivative.",
+        "preparer": "site-publication-c500a847e0664694c30b3660a6ff7f2e0bde3c6e",
+        "reviewer": "site-review-1ymi00Sw2a_4lF8Ki8wwU2pnb_ABTFOpkN-ZfmUH4Mk",
+        "source_sha256": "5688bde33cc4014fbb25724376a5227f00de62856d1a7ad8855b420ad56ee77f",
+        "target_digest": "ea5f6f785605a631565667bee65f3a593e76ab83b137537aa891394003652480"
+      },
+      "source": {
+        "authors": [
+          "Feng Qi",
+          "Wen-Hui Li",
+          "Shu-Bin Yu",
+          "Xin-Yu Du",
+          "Bai-Ni Guo"
+        ],
+        "locator": "Page 8, Section Six, subsection Two, Second open problem, immediately after the Bernstein representation.",
+        "path": "README.md",
+        "prior_credit": "Qi, Li, Yu, Du and Guo posed the problem and supplied the kernel inequality and the scaled integral for the second logarithmic derivative. The explicit representation here is obtained by integrating that kernel and using cancellation between the row sums, column sums and entries. The paper cites the handbook edited by Abramowitz and Stegun for the trigamma integral and Schilling, Song and Vondraček for the Bernstein representation theorem.",
+        "revision": "c500a847e0664694c30b3660a6ff7f2e0bde3c6e",
+        "sha256": "5688bde33cc4014fbb25724376a5227f00de62856d1a7ad8855b420ad56ee77f"
+      },
+      "state": "ready",
+      "target_digest": "ea5f6f785605a631565667bee65f3a593e76ab83b137537aa891394003652480"
     }
   }
 }

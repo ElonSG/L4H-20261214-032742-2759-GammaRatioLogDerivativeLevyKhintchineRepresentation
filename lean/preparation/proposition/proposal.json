@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $m,n$ be positive integers and let $\\lambda=(\\lambda_{ij})$ be an $m\\times n$ matrix with positive real entries. Write $\\alpha_i=\\sum_{j=1}^n\\lambda_{ij}$ and $\\beta_j=\\sum_{i=1}^m\\lambda_{ij}$ for the row and column sums.",
+      "id": "matrix-and-margins",
+      "lean_fragment": "∀ (m n : ℕ), 0 < m → 0 < n → ∀ (entries : Fin m → Fin n → ℝ),\n    (∀ i j, 0 < entries i j) →\n      let α (i : Fin m) : ℝ := ∑ j : Fin n, entries i j\n      let β (j : Fin n) : ℝ := ∑ i : Fin m, entries i j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the gamma ratio in the Bernstein case of Theorem Four dot One, part two, where the denominator is squared.\n\n$$\nf_2(t)=\n\\frac{\\prod_{i=1}^m\\Gamma(1+\\alpha_i t)\\prod_{j=1}^n\\Gamma(1+\\beta_j t)}\n     {\\left(\\prod_{i=1}^m\\prod_{j=1}^n\\Gamma(1+\\lambda_{ij}t)\\right)^2}.\n$$",
+      "id": "gamma-ratio",
+      "lean_fragment": "let ratio (t : ℝ) : ℝ :=\n        ((∏ i : Fin m, Real.Gamma (1 + α i * t)) *\n          (∏ j : Fin n, Real.Gamma (1 + β j * t))) /\n          (∏ i : Fin m, ∏ j : Fin n, Real.Gamma (1 + entries i j * t)) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\na=b=0,\\qquad\nd\\sigma(s)=\n\\left[\n\\sum_{i=1}^m\\frac{1}{e^{s/\\alpha_i}-1}\n+\\sum_{j=1}^n\\frac{1}{e^{s/\\beta_j}-1}\n-2\\sum_{i=1}^m\\sum_{j=1}^n\\frac{1}{e^{s/\\lambda_{ij}}-1}\n\\right]\\,ds\n\\qquad(s>0).\n$$",
+      "id": "coefficients",
+      "lean_fragment": "let a : ℝ := 0\n      let b : ℝ := 0\n      let integrand (t s : ℝ) : ℝ := 1 - Real.exp (-(t * s))\n      0 ≤ a ∧ 0 ≤ b ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\na=b=0,\\qquad\nd\\sigma(s)=\n\\left[\n\\sum_{i=1}^m\\frac{1}{e^{s/\\alpha_i}-1}\n+\\sum_{j=1}^n\\frac{1}{e^{s/\\beta_j}-1}\n-2\\sum_{i=1}^m\\sum_{j=1}^n\\frac{1}{e^{s/\\lambda_{ij}}-1}\n\\right]\\,ds\n\\qquad(s>0).\n$$",
+      "id": "density",
+      "lean_fragment": "let kernel (s c : ℝ) : ℝ := (Real.exp (s / c) - 1)⁻¹\n      let density (s : ℝ) : ℝ :=\n        (∑ i : Fin m, kernel s (α i)) +\n          (∑ j : Fin n, kernel s (β j)) -\n          2 * (∑ i : Fin m, ∑ j : Fin n, kernel s (entries i j))\n      let σ : Measure ℝ :=\n        (volume.restrict (Set.Ioi (0 : ℝ))).withDensity\n          (fun s => ENNReal.ofReal (density s))\n      let a : ℝ := 0\n      let b : ℝ := 0\n      let integrand (t s : ℝ) : ℝ := 1 - Real.exp (-(t * s))\n      0 ≤ a ∧ 0 ≤ b ∧\n        (∀ s : ℝ, 0 < s → 0 ≤ density s) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The measure must satisfy $\\int_{(0,\\infty)}\\min\\{1,s\\}\\,d\\sigma(s)<\\infty$.",
+      "id": "weighted-integrability",
+      "lean_fragment": "(∫⁻ s : ℝ, ENNReal.ofReal (min 1 s) ∂σ) < ⊤ ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Find the nonnegative constants $a,b$ and a closed expression for the positive measure $\\sigma$ on $(0,\\infty)$ in the Lévy–Khintchine representation\n\n$$\n(\\log f_2)'(t)=a+bt+\\int_{(0,\\infty)}(1-e^{-ts})\\,d\\sigma(s)\n\\qquad(t>0).\n$$",
+      "id": "first-logarithmic-derivative",
+      "lean_fragment": "let integrand (t s : ℝ) : ℝ := 1 - Real.exp (-(t * s))\n      0 ≤ a ∧ 0 ≤ b ∧\n        (∀ s : ℝ, 0 < s → 0 ≤ density s) ∧\n        (∫⁻ s : ℝ, ENNReal.ofReal (min 1 s) ∂σ) < ⊤ ∧\n        ∀ t : ℝ, 0 < t →\n          Integrable (integrand t) σ ∧\n            HasDerivAt (fun u : ℝ => Real.log (ratio u))\n              (a + b * t + (∫ s : ℝ, integrand t s ∂σ)) t",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c500a847e0664694c30b3660a6ff7f2e0bde3c6e",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition fixes both coefficients at zero and specifies a density from the entries and margins. It requires nonnegativity, weighted integrability and the derivative representation at each positive argument.",
+      "credit": "Feng Qi, Wen-Hui Li, Shu-Bin Yu, Xin-Yu Du and Bai-Ni Guo posed the question and supplied the kernel inequality and the scaled trigamma integral. The representation theorem is due to Schilling, Song and Vondraček. The import handoff obtains the explicit answer by integrating the scaled kernel and using cancellation of the matrix margins.",
+      "motivation": "The authors established that the first derivative of the logarithm of the gamma ratio is a Bernstein function when the denominator product is squared. They asked for its constant term, drift coefficient and a closed expression for its measure.",
+      "statement": "Find the nonnegative constants $a,b$ and a closed expression for the positive measure $\\sigma$ on $(0,\\infty)$ in the Lévy–Khintchine representation\n\n$$\n(\\log f_2)'(t)=a+bt+\\int_{(0,\\infty)}(1-e^{-ts})\\,d\\sigma(s)\n\\qquad(t>0).\n$$\n\nThe measure must satisfy $\\int_{(0,\\infty)}\\min\\{1,s\\}\\,d\\sigma(s)<\\infty$. Prove that the following explicit constants and density give the representation for every matrix in the stated range, including the one-by-one case.\n\n$$\na=b=0,\\qquad\nd\\sigma(s)=\n\\left[\n\\sum_{i=1}^m\\frac{1}{e^{s/\\alpha_i}-1}\n+\\sum_{j=1}^n\\frac{1}{e^{s/\\beta_j}-1}\n-2\\sum_{i=1}^m\\sum_{j=1}^n\\frac{1}{e^{s/\\lambda_{ij}}-1}\n\\right]\\,ds\n\\qquad(s>0).\n$$",
+      "title": "Explicit Lévy–Khintchine representation for the logarithmic derivative of a ratio of gamma products"
+    },
+    "zh": {
+      "contribution": "冻结命题将两个系数固定为零，并用矩阵条目、行和与列和给出显式密度。它要求验证密度非负、加权积分有限，以及每个正实点处的导数表示。",
+      "credit": "Feng Qi、Wen-Hui Li、Shu-Bin Yu、Xin-Yu Du 和 Bai-Ni Guo 提出原问，给出核不等式及缩放后的三伽马函数积分。文中引用的表示定理出自 Schilling、Song 和 Vondraček。本次导入交接对缩放核积分，并利用矩阵行和与列和的抵消得到显式答案。",
+      "motivation": "原作者证明，在分母的伽马函数乘积取平方时，该乘积比的一阶对数导数是伯恩斯坦函数，并进一步询问其表示中的常数项、漂移系数和测度闭式。",
+      "statement": "求下列 Lévy–Khintchine 表示中的非负常数 $a,b$ 和 $(0,\\infty)$ 上的正测度 $\\sigma$ 的闭式。\n\n$$\n(\\log f_2)'(t)=a+bt+\\int_{(0,\\infty)}(1-e^{-ts})\\,d\\sigma(s)\n\\qquad(t>0).\n$$\n\n测度须满足 $\\int_{(0,\\infty)}\\min\\{1,s\\}\\,d\\sigma(s)<\\infty$。证明下列显式常数和密度对给定范围内的所有矩阵都成立，包括一行一列的情形。\n\n$$\na=b=0,\\qquad\nd\\sigma(s)=\n\\left[\n\\sum_{i=1}^m\\frac{1}{e^{s/\\alpha_i}-1}\n+\\sum_{j=1}^n\\frac{1}{e^{s/\\beta_j}-1}\n-2\\sum_{i=1}^m\\sum_{j=1}^n\\frac{1}{e^{s/\\lambda_{ij}}-1}\n\\right]\\,ds\n\\qquad(s>0).\n$$",
+      "title": "伽马函数乘积比的对数导数的显式 Lévy–Khintchine 表示"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-032742-2759-GammaRatioLogDerivativeLevyKhintchineRepresentation",
+  "review_scope": {
+    "boundary_cases": "Either dimension may equal one. A single entry gives a constant ratio equal to one, zero density and zero derivative. The evaluation points are strictly positive.",
+    "correspondence": {
+      "conclusion": "Both coefficients vanish and the stated density is nonnegative. Its weighted integral is finite and the ordinary integral gives the derivative at each positive argument.",
+      "correspondence": "The coefficients and density are given explicitly. The derivative predicate asserts existence and the stated value at the same positive point.",
+      "definitions": "The target uses the original row and column margins, gamma ratio at denominator power two, and the stated density against Lebesgue measure on the positive ray.",
+      "hypotheses": "The dimensions are arbitrary positive natural numbers and all entries are positive reals. The derivative is evaluated at every strictly positive real argument.",
+      "reviewer": "site-review-1ymi00Sw2a_4lF8Ki8wwU2pnb_ABTFOpkN-ZfmUH4Mk",
+      "scope": "The exponent is the Bernstein case in the second part of Theorem Four dot One. The handoff documents why other exponents cannot give the positive representation. The matrix assumptions cover all positive dimensions and entries.",
+      "source_statement": "The second open question on page eight asks for both coefficients and a closed measure formula in the Bernstein representation of the first logarithmic derivative."
+    },
+    "dependencies": "The paper supplies the weak kernel inequality and the scaled trigamma identity and cites the general Bernstein theorem. The frozen file imports Mathlib and defines its objects explicitly.",
+    "domains": "The two indices range over finite types. The matrix entries, margins and both continuous coordinates are real. The measure is carried by the open positive ray.",
+    "nonvacuity": "An all ones matrix is admissible at each allowed size. The explicit density must satisfy sign and integrability conditions and represent the actual derivative.",
+    "preparer": "site-publication-c500a847e0664694c30b3660a6ff7f2e0bde3c6e",
+    "reviewer": "site-review-1ymi00Sw2a_4lF8Ki8wwU2pnb_ABTFOpkN-ZfmUH4Mk",
+    "source_sha256": "5688bde33cc4014fbb25724376a5227f00de62856d1a7ad8855b420ad56ee77f",
+    "target_digest": "ea5f6f785605a631565667bee65f3a593e76ab83b137537aa891394003652480"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Feng Qi",
+      "Wen-Hui Li",
+      "Shu-Bin Yu",
+      "Xin-Yu Du",
+      "Bai-Ni Guo"
+    ],
+    "locator": "Page 8, Section Six, subsection Two, Second open problem, immediately after the Bernstein representation.",
+    "path": "README.md",
+    "prior_credit": "Qi, Li, Yu, Du and Guo posed the problem and supplied the kernel inequality and the scaled integral for the second logarithmic derivative. The explicit representation here is obtained by integrating that kernel and using cancellation between the row sums, column sums and entries. The paper cites the handbook edited by Abramowitz and Stegun for the trigamma integral and Schilling, Song and Vondraček for the Bernstein representation theorem.",
+    "revision": "c500a847e0664694c30b3660a6ff7f2e0bde3c6e",
+    "sha256": "5688bde33cc4014fbb25724376a5227f00de62856d1a7ad8855b420ad56ee77f"
+  },
+  "source_digest": "5688bde33cc4014fbb25724376a5227f00de62856d1a7ad8855b420ad56ee77f",
+  "sources": {
+    "README.md": {
+      "sha256": "5688bde33cc4014fbb25724376a5227f00de62856d1a7ad8855b420ad56ee77f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen MeasureTheory\nopen scoped BigOperators ENNReal\n\ndef wishpool_target_prop : Prop :=\n  ∀ (m n : ℕ), 0 < m → 0 < n → ∀ (entries : Fin m → Fin n → ℝ),\n    (∀ i j, 0 < entries i j) →\n      let α (i : Fin m) : ℝ := ∑ j : Fin n, entries i j\n      let β (j : Fin n) : ℝ := ∑ i : Fin m, entries i j\n      let ratio (t : ℝ) : ℝ :=\n        ((∏ i : Fin m, Real.Gamma (1 + α i * t)) *\n          (∏ j : Fin n, Real.Gamma (1 + β j * t))) /\n          (∏ i : Fin m, ∏ j : Fin n, Real.Gamma (1 + entries i j * t)) ^ 2\n      let kernel (s c : ℝ) : ℝ := (Real.exp (s / c) - 1)⁻¹\n      let density (s : ℝ) : ℝ :=\n        (∑ i : Fin m, kernel s (α i)) +\n          (∑ j : Fin n, kernel s (β j)) -\n          2 * (∑ i : Fin m, ∑ j : Fin n, kernel s (entries i j))\n      let σ : Measure ℝ :=\n        (volume.restrict (Set.Ioi (0 : ℝ))).withDensity\n          (fun s => ENNReal.ofReal (density s))\n      let a : ℝ := 0\n      let b : ℝ := 0\n      let integrand (t s : ℝ) : ℝ := 1 - Real.exp (-(t * s))\n      0 ≤ a ∧ 0 ≤ b ∧\n        (∀ s : ℝ, 0 < s → 0 ≤ density s) ∧\n        (∫⁻ s : ℝ, ENNReal.ofReal (min 1 s) ∂σ) < ⊤ ∧\n        ∀ t : ℝ, 0 < t →\n          Integrable (integrand t) σ ∧\n            HasDerivAt (fun u : ℝ => Real.log (ratio u))\n              (a + b * t + (∫ s : ℝ, integrand t s ∂σ)) t\n",
+    "state": "preparing",
+    "target_digest": "ea5f6f785605a631565667bee65f3a593e76ab83b137537aa891394003652480"
+  },
+  "target_id": "proposition"
+}

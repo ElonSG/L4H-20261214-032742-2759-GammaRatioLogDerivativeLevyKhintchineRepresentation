@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Either dimension may be one, including the case of one row and one column.",
+      "clause": "matrix-and-margins",
+      "conclusion": "The universal target uses the actual two margins of each admissible matrix in the ratio and density.",
+      "definitions": "The first finite index selects a row and the second selects a column. Each margin sums over the opposite index.",
+      "dependencies": "The definitions use finite sums and the margin conventions immediately preceding equation Four dot One.",
+      "hypotheses": "The dimension and pointwise entry hypotheses match the scope of Theorem Four dot One.",
+      "nonvacuity": "Each permitted shape admits the matrix with all entries equal to one.",
+      "quantifiers": "The claim ranges over every matrix of arbitrary positive natural dimensions with strictly positive real entries.",
+      "scope_and_credit": "The five authors defined the two margins in their original statement of the gamma ratio.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a single entry both numerator factors coincide with the sole entry gamma factor and the ratio equals one.",
+      "clause": "gamma-ratio",
+      "conclusion": "The definition is equation Four dot One at denominator exponent two, the Bernstein case in the theorem.",
+      "definitions": "The numerator contains the two margin gamma products. The denominator is the square of the product over entries.",
+      "dependencies": "The ratio uses Mathlib's real gamma function and the two sums defined over the finite indices.",
+      "hypotheses": "The positivity of the entries and margins makes every gamma argument greater than one on the positive ray.",
+      "nonvacuity": "The factors are positive for each admissible matrix and each positive argument, so the ratio is well defined there.",
+      "quantifiers": "The ratio is defined for each matrix and the derivative is evaluated at every positive argument.",
+      "scope_and_credit": "The original authors introduce the ratio and single out exponent two in their Bernstein conclusion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The coefficients are also zero in the single entry case where the represented derivative vanishes.",
+      "clause": "coefficients",
+      "conclusion": "The concrete zero values answer the coefficient part of the question.",
+      "definitions": "The additive constant and the coefficient of the linear term are real numbers, both specified as zero.",
+      "dependencies": "The coefficient definitions occur in the original Bernstein representation, and the handoff computes their values.",
+      "hypotheses": "The original representation requires both coefficients to be nonnegative and the target retains both inequalities.",
+      "nonvacuity": "The assigned zeros meet the sign conditions and are realized by the representation for the single entry case.",
+      "quantifiers": "The two coefficients are fixed for every matrix and used throughout its derivative identity.",
+      "scope_and_credit": "The five authors asked for these two values. The import handoff gives the explicit answer using the original kernel.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The single entry gives two equal margin kernels and the same entry kernel, producing zero density and zero measure.",
+      "clause": "density",
+      "conclusion": "The formulation gives the stated density against restricted Lebesgue measure and asserts pointwise nonnegativity explicitly.",
+      "definitions": "The density adds the row and column kernels and subtracts twice the entry sum. The kernel is the reciprocal of the exponential quotient minus one.",
+      "dependencies": "Theorem Three dot One supplies the weak inequality. Mathlib's density construction uses volume on the positive ray.",
+      "hypotheses": "The integration argument and all entries and margins are positive, making the reciprocal denominators positive.",
+      "nonvacuity": "Admissible matrices exist, and the subtracted entry terms make the nonnegativity assertion substantive.",
+      "quantifiers": "One measure is fixed for each matrix and density nonnegativity is asserted at every positive integration argument.",
+      "scope_and_credit": "The authors provide the kernel inequality and the second derivative integral. The handoff gives the explicit first derivative measure.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive ray excludes zero, the weight equals one at the transition, and the one by one measure gives zero integral.",
+      "clause": "weighted-integrability",
+      "conclusion": "Strict comparison with the top value states the finiteness of the exact weighted integral requested.",
+      "definitions": "The weight is the minimum of one and the integration coordinate and is integrated against the specified measure.",
+      "dependencies": "The weight comes from Section Six, subsection Two, and Mathlib expresses the condition as a nonnegative integral.",
+      "hypotheses": "The measure is carried by the positive ray, where the weight is nonnegative and its conversion preserves its value.",
+      "nonvacuity": "The finiteness requirement concerns an explicit density on the whole unbounded positive ray.",
+      "quantifiers": "The weighted finiteness condition applies to the measure of every admissible matrix.",
+      "scope_and_credit": "The finiteness requirement comes from the original authors and follows from the finite mass bound in the handoff.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The derivative statement holds on the open positive ray and includes the zero derivative of the single entry ratio.",
+      "clause": "first-logarithmic-derivative",
+      "conclusion": "The ordinary integral exists and the logarithm has the derivative given by the constant, linear and integral terms.",
+      "definitions": "The integrand is one minus the exponential of the negative product. The differentiated function is the real logarithm of the ratio.",
+      "dependencies": "The original question uses the Bernstein representation theorem. The handoff integrates the scaled trigamma kernel.",
+      "hypotheses": "The evaluation point is strictly positive, with all gamma factors positive in a neighborhood within the positive ray.",
+      "nonvacuity": "The positive ray is nonempty and requiring integrability makes the ordinary integral identity meaningful at each point.",
+      "quantifiers": "Every positive evaluation point uses the same specified constants and the same constructed measure for its matrix.",
+      "scope_and_credit": "The five authors ask for the first logarithmic derivative representation. The second derivative Laplace measure is posed separately.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a928cb8840c08849911f3daf239849d99c0b706c4662683d2aec41b3267e28d9",
+  "repository": "lean4human/L4H-20261214-032742-2759-GammaRatioLogDerivativeLevyKhintchineRepresentation",
+  "reviewer_operation": "site-review-1ymi00Sw2a_4lF8Ki8wwU2pnb_ABTFOpkN-ZfmUH4Mk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The second question asks for two nonnegative coefficients and a closed measure with finite weighted integral in the representation of the first logarithmic derivative. The frozen target supplies concrete candidates and requires positivity, weighted finiteness and the complete derivative identity for every admissible matrix and every positive argument. The denominator exponent is the Bernstein case singled out by the cited theorem. The nearby questions about the second derivative and sharpness have their own original locations.",
+  "source_digest": "5688bde33cc4014fbb25724376a5227f00de62856d1a7ad8855b420ad56ee77f",
+  "target_id": "proposition"
+}
